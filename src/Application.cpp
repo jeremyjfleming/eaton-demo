@@ -1,6 +1,7 @@
 #include "Application.hpp"
 #include "Utils.hpp"
-#include "Demo.hpp"
+#include "Primary.hpp"
+#include "Secondary.hpp"
 #include <iostream>
 #include <string>
 #include <array>
@@ -14,29 +15,41 @@ namespace Demo
     {
         std::cout << "Starting Demo" << std::endl;
 
-        X::videomode = std::unique_ptr<sf::VideoMode> {new sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y)};
-        X::window = std::unique_ptr<sf::RenderWindow> {new sf::RenderWindow(*X::videomode, "Demo", sf::Style::None)};
+        std::unique_ptr<Primary> primary(new Primary(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y)));
+        std::unique_ptr<Secondary> secondary(new Secondary(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y)));
 
-        const sf::Vector2i pos(0, 0);
-        X::window->setPosition(pos);
-
-        Screen::primary = std::unique_ptr<Primary> {new Primary};
+        sf::Event p_event;
+        sf::Event s_event;
         
-        while (X::window->isOpen())
+        
+        
+        while (primary->isOpen() || secondary->isOpen()) 
         {
-            sf::Event event;
-            while (X::window->pollEvent(event))
+            while (primary->pollEvent(p_event))
             {
-                if (event.type == sf::Event::Closed)
-                    X::window->close();
+                if (p_event.type == sf::Event::Closed)
+                {
+                    primary->close();
+                    secondary->close();
+                    std::cout << "Closing Demo";
+                    exit(0);
+                }
             }
+            while (secondary->pollEvent(s_event))
+            {
+                if (s_event.type == sf::Event::Closed)
+                {
+                    primary->close();
+                    secondary->close();
+                    std::cout << "Closing Demo" << std::endl;
+                    exit(0);
+                }
+            }
+            primary->DrawFrame();
+            secondary->DrawFrame();
 
-            X::window->clear(sf::Color::White);
-            X::window->draw(*Screen::primary);
-            X::window->display();
         }
         
-        std::cout << "Closing Demo";
 
 
         return 0;

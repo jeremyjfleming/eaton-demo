@@ -11,11 +11,11 @@ LDFLAGS = $(shell pkg-config --libs sfml-all) -lsfeMovie
 
 SRCS=$(wildcard $(PROJECTDIR)/*.cpp)
 # OBJS=$(patsubst $(PROJECTDIR)/%.cpp, ./%.o, $(SRCS))
-OBJS=$(wildcard ./*.o)
+OBJS=$(wildcard *.o)
 
 all:
 	$(CXX) -c $(SRCS) $(CXXFLAGS)
-	$(CXX) ./*.o $(LDFLAGS) -o $(OUTPUTPATH)
+	$(CXX) $(OBJS) $(LDFLAGS) -o $(OUTPUTPATH)
 
 clean:
 	$(RMDIR) ./*.o
