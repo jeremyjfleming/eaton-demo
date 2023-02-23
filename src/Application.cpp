@@ -1,7 +1,5 @@
 #include "Application.hpp"
 #include "Utils.hpp"
-#include "Primary.hpp"
-#include "Secondary.hpp"
 #include <iostream>
 #include <string>
 #include <array>
@@ -15,43 +13,22 @@ namespace Demo
     {
         std::cout << "Starting Demo" << std::endl;
 
-        std::unique_ptr<Primary> primary(new Primary(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y)));
-        std::unique_ptr<Secondary> secondary(new Secondary(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y)));
+        this->primary = std::unique_ptr<Primary> {new Primary(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y))};
+        this->secondary = std::unique_ptr<Secondary> {new Secondary(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y))};
 
-        sf::Event p_event;
-        sf::Event s_event;
-        
-        
-        
-        while (primary->isOpen() || secondary->isOpen()) 
+        while (this->primary->isOpen() || this->secondary->isOpen()) 
         {
-            while (primary->pollEvent(p_event))
-            {
-                if (p_event.type == sf::Event::Closed)
-                {
-                    primary->close();
-                    secondary->close();
-                    std::cout << "Closing Demo";
-                    exit(0);
-                }
-            }
-            while (secondary->pollEvent(s_event))
-            {
-                if (s_event.type == sf::Event::Closed)
-                {
-                    primary->close();
-                    secondary->close();
-                    std::cout << "Closing Demo" << std::endl;
-                    exit(0);
-                }
-            }
-            primary->DrawFrame();
-            secondary->DrawFrame();
-
+            this->primary->EventManager(this);
+            this->secondary->EventManager(this);
+            this->primary->FrameManager();
+            this->secondary->FrameManager();
         }
-        
-
-
         return 0;
     }
+}
+
+int main()
+{
+    Demo::Application application;
+    return application.run();
 }

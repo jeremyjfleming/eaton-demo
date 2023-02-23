@@ -1,21 +1,24 @@
 RMDIR=rm -rf
-INCLUDEDIR=include
 PROJECTDIR=src
 BUILDDIR=build
 APPNAME=demo
 CXX=g++
 OUTPUTPATH=$(APPNAME)
 
-CXXFLAGS = -Wall -Werror -std=c++17 -I$(INCLUDEDIR)
-LDFLAGS = $(shell pkg-config --libs sfml-all) -lsfeMovie
+CXXFLAGS = -Werror -std=c++17 
+LDFLAGS = -lsfml-graphics -lsfml-window -lsfml-system -lsfeMovie -ltgui
 
 SRCS=$(wildcard $(PROJECTDIR)/*.cpp)
 # OBJS=$(patsubst $(PROJECTDIR)/%.cpp, ./%.o, $(SRCS))
 OBJS=$(wildcard *.o)
 
+.PHONY: all
+
 all:
 	$(CXX) -c $(SRCS) $(CXXFLAGS)
-	$(CXX) $(OBJS) $(LDFLAGS) -o $(OUTPUTPATH)
+	$(CXX) ./*.o $(LDFLAGS) -o $(OUTPUTPATH)
 
+link:
+	$(CXX) ./*.o $(LDFLAGS) -o $(OUTPUTPATH)
 clean:
 	$(RMDIR) ./*.o

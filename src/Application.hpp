@@ -3,6 +3,8 @@
 #include <iostream>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
+#include "Primary.hpp"
+#include "Secondary.hpp"
 #include <array>
 #include <string>
 #include <memory>
@@ -12,11 +14,9 @@ namespace Demo
 {
     class Application
     {
-
-
         public:
-            std::unique_ptr<sf::RenderWindow> window;
+            std::unique_ptr<Primary> primary;
+            std::unique_ptr<Secondary> secondary;
             int run();
-            
     };
 }

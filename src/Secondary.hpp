@@ -11,15 +11,20 @@
 
 
 namespace Demo {
+
+    class Application;
+
     class Secondary : public Screen
     {
+            std::string play_queue;            
+            bool autoplay;
         public:
-
-            std::unique_ptr<sf::Texture> background;
-            std::unique_ptr<sf::Sprite> sprite;
-
             Secondary(sf::VideoMode videomode);
+            void setPlayQueue(std::string);
+        protected:
             virtual void DrawFrame();
+            virtual void HandleEvent(sf::Event, Application*);
+
     };
 
 }

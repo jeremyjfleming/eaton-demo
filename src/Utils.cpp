@@ -1,6 +1,7 @@
 #include "Utils.hpp"
 #include <iostream>
 #include <stdexcept>
+#include <memory>
 #include <stdio.h>
 #include <string>
 
@@ -32,9 +33,16 @@ namespace Demo
         std::getline(result, split[0], 'x'); // 1920
         std::getline(result, split[1], 'x'); // 1200
 
-        sf::Vector2u final_split(std::stoi(split[0]), std::stoi(split[1]));
-
-        return final_split;
+        sf::Vector2u final_split;
+        try {
+            final_split = sf::Vector2u {(unsigned int)std::stoi(split[0]), (unsigned int)std::stoi(split[1])};
+            return final_split;
+        } catch (...)
+        {
+            std::runtime_error("Command xdpyinfo not found or produced invalid output. Please install x11-utils.");
+            exit(1);
+        }
+        
 
     }  
 }
