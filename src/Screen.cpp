@@ -49,7 +49,7 @@ namespace Demo
 
     sf::Vector2f Screen::buildTopBanner()
     {
-        const float scale_factor = 0.33f;
+        const float scale_factor = 0.25f;
         
         sf::Texture logo; //top logo banner
         logo.loadFromFile(LOGO_PATH);
@@ -65,7 +65,7 @@ namespace Demo
 
         // back button
         tgui::Picture::Ptr back_button_picture = tgui::Picture::create(back_button);
-        back_button_picture->setPosition(0, 0);
+        back_button_picture->setPosition(25, (img_dimensions.y / 2 - 25));
         back_button_picture->setSize(50, 50);
 
         // separation line
