@@ -4,6 +4,7 @@
 #include <memory>
 #include <stdio.h>
 #include <string>
+#include "global.h"
 
 namespace Demo
 {
@@ -28,21 +29,26 @@ namespace Demo
 
     sf::Vector2u Utils::getScreenSize()
     {
-        std::istringstream result(Utils::exec("xdpyinfo | awk '/dimensions/ {print $2}'"));
-        std::array<std::string, 2> split;
-        std::getline(result, split[0], 'x'); // 1920
-        std::getline(result, split[1], 'x'); // 1200
+        // if (Utils::exec(development)
+        // {
+        //     IPRINT("Currently using development environment");
+        //     return sf::Vector2u {1024, 600};
+        // }
+        // std::istringstream result(Utils::exec("xdpyinfo | awk '/dimensions/ {print $2}'"));
+        // std::array<std::string, 2> split;
+        // std::getline(result, split[0], 'x'); // 1920
+        // std::getline(result, split[1], 'x'); // 1200
 
-        sf::Vector2u final_split;
-        try {
-            final_split = sf::Vector2u {(unsigned int)std::stoi(split[0]), (unsigned int)std::stoi(split[1])};
-            return final_split;
-        } catch (...)
-        {
-            std::runtime_error("Command xdpyinfo not found or produced invalid output. Please install x11-utils.");
-            exit(1);
-        }
-        
+        // sf::Vector2u final_split;
+        // try {
+        //     final_split = sf::Vector2u {(unsigned int)std::stoi(split[0]), (unsigned int)std::stoi(split[1])};
+        //     return final_split;
+        // } catch (...)
+        // {
+        //     std::runtime_error("Command xdpyinfo not found or produced invalid output. Please install x11-utils.");
+        //     exit(1);
+        // }
+        return sf::Vector2u {1024, 600};
 
     }  
 }

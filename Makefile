@@ -12,7 +12,8 @@ SRCS=$(wildcard $(PROJECTDIR)/*.cpp)
 # OBJS=$(patsubst $(PROJECTDIR)/%.cpp, ./%.o, $(SRCS))
 OBJS=$(wildcard *.o)
 
-.PHONY: all
+SHLL=$(shell echo $0)
+.PHONY: all link clean
 
 all:
 	$(CXX) -c $(SRCS) $(CXXFLAGS)
@@ -20,5 +21,10 @@ all:
 
 link:
 	$(CXX) ./*.o $(LDFLAGS) -o $(OUTPUTPATH)
+
+install: 
+	export PATH=$PATH:/app
+	source ~/.$(SHLL)rc
+	
 clean:
-	$(RMDIR) ./*.o
+	$(RMDIR) ./*.o $(OUTPUTPATH)

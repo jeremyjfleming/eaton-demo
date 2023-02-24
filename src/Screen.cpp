@@ -1,6 +1,5 @@
 #include "Screen.hpp"
 #include <iostream>
-#include "Application.hpp"
 
 namespace Demo 
 {
@@ -13,11 +12,16 @@ namespace Demo
         this->setMouseCursorVisible(false);
         Screen::Colors::Gray = sf::Color {110, 116, 118};
 
-        this->buildTopBanner();
+        sf::Vector2f banner_dimensions = this->buildTopBanner();
+        this->Entities.main_content = tgui::Group::create();
+        this->Entities.main_content->setHeight(this->videomode.height - banner_dimensions.y); // place below banner 
+        this->Entities.main_content->setPosition(0, banner_dimensions.y);
+
+        this->gui->add(this->Entities.main_content); // define the root widget
     }
     
 
-    void Screen::EventManager(Application *app)
+    void Screen::EventManager()
     {
         sf::Event event;
         while (this->pollEvent(event))
@@ -29,7 +33,7 @@ namespace Demo
                 std::cout << "Closing Demo" <<std::endl;
                 exit(0);
             }
-            this->HandleEvent(event, app);
+            this->HandleEvent(event);
         }
     }
 
@@ -38,37 +42,44 @@ namespace Demo
         this->clear(sf::Color::White);
         this->gui->draw();
         this->DrawFrame();
-        this->draw(*this->Entities.banner_spr);
-        this->draw(*this->Entities.banner_bar_shp);
         this->display();
 
 
     }
 
-    void Screen::buildTopBanner()
+    sf::Vector2f Screen::buildTopBanner()
     {
-        this->Entities.background_tex = Ptr<sf::Texture> {new sf::Texture};
-        this->Entities.banner_spr = Ptr<sf::Sprite> {new sf::Sprite};
-
-        if (!this->Entities.background_tex->loadFromFile(LOGO_PATH))
-        {
-            std::runtime_error("Failed to load texture");
-        }
-
-        const float scale_factor = 0.5f;
-
-        this->Entities.banner_spr->setTexture(*this->Entities.background_tex);
-        this->Entities.banner_spr->scale(scale_factor, scale_factor);
+        const float scale_factor = 0.33f;
         
-        // get width of sprite containing the scaled image, then find the point that x-axis centers it 
-        sf::FloatRect img_dimensions = this->Entities.banner_spr->getGlobalBounds();
+        sf::Texture logo; //top logo banner
+        logo.loadFromFile(LOGO_PATH);
 
-        this->Entities.banner_bar_shp = std::unique_ptr<sf::RectangleShape> {new sf::RectangleShape(sf::Vector2f(this->videomode.width,  2))};
-        this->Entities.banner_bar_shp->setPosition(0, img_dimensions.height);
-        this->Entities.banner_bar_shp->setFillColor(Screen::Colors::Gray);
+        sf::Texture back_button; //back button
+        back_button.loadFromFile(BACK_BUTTON_PATH);
+        
+        tgui::Picture::Ptr banner_logo = tgui::Picture::create(logo); // position and scale image
+        banner_logo->setScale(scale_factor);
+        sf::Vector2f img_dimensions = banner_logo->getSize() * scale_factor;
+        float img_center_x = ((this->videomode.width / 2 ) - (img_dimensions.x / 2));  
+        banner_logo->setPosition(img_center_x, 0);
 
-        float img_center_x = ((this->videomode.width / 2 ) - (img_dimensions.width / 2));  
-        this->Entities.banner_spr->setPosition(img_center_x, 0);
+        // back button
+        tgui::Picture::Ptr back_button_picture = tgui::Picture::create(back_button);
+        back_button_picture->setPosition(0, 0);
+        back_button_picture->setSize(50, 50);
+
+        // separation line
+        tgui::SeparatorLine::Ptr banner_bar = tgui::SeparatorLine::create();
+        banner_bar->setPosition(0, img_dimensions.y);
+
+        this->gui->add(banner_logo);
+        this->gui->add(back_button_picture);
+        this->gui->add(banner_bar);
+
+        return img_dimensions;
+
+
+
     }
 
 

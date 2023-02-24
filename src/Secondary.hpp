@@ -23,7 +23,7 @@ namespace Demo {
             void setPlayQueue(std::string);
         protected:
             virtual void DrawFrame();
-            virtual void HandleEvent(sf::Event, Application*);
+            virtual void HandleEvent(sf::Event);
 
     };
 

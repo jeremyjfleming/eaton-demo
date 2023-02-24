@@ -5,8 +5,6 @@
 #include <array>
 #include <memory>
 
-// using Demo::DemoObject;
-
 namespace Demo
 {
     int Application::run()
@@ -18,8 +16,8 @@ namespace Demo
 
         while (this->primary->isOpen() || this->secondary->isOpen()) 
         {
-            this->primary->EventManager(this);
-            this->secondary->EventManager(this);
+            this->primary->EventManager();
+            this->secondary->EventManager();
             this->primary->FrameManager();
             this->secondary->FrameManager();
         }

@@ -1,5 +1,4 @@
 #include "Primary.hpp"
-#include "Application.hpp"
 #include <TGUI/TGUI.hpp>
 #include <TGUI/Backend/SFML-Graphics.hpp>
 
@@ -18,7 +17,7 @@ namespace Demo {
     {
     }
 
-    void Primary::HandleEvent(sf::Event event, Application *app)
+    void Primary::HandleEvent(sf::Event event)
     {
     }
 } //namespace Demo

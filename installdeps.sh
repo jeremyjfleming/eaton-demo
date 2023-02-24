@@ -19,3 +19,4 @@ make -C /tmp/sfeMovie
 make -C /tmp/sfeMovie install
 make -C /tmp/tgui
 make -C /tmp/tgui install
+# cp /tmp/tgui/lib/libtgui.so.0.10.0 /usr/local/lib/libtgui.so.0.10.0

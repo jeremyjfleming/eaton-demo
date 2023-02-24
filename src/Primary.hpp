@@ -12,8 +12,6 @@
 
 namespace Demo {
 
-    class Application;
-
     class Primary : public Screen
     {
         
@@ -21,7 +19,7 @@ namespace Demo {
             Primary(sf::VideoMode);
         protected:
             virtual void DrawFrame();
-            virtual void HandleEvent(sf::Event, Application*);
+            virtual void HandleEvent(sf::Event);
     };
 
 }

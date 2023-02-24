@@ -1,5 +1,4 @@
 #include "Secondary.hpp"
-#include "Application.hpp"
 #include <TGUI/TGUI.hpp>
 #include <TGUI/Backend/SFML-Graphics.hpp>
 #include "global.h"
@@ -12,7 +11,7 @@ namespace Demo {
     {
         this->play_queue = "";
 
-        const sf::Vector2i pos(0, 0);
+        const sf::Vector2i pos(videomode.width-200, 0);
         this->setPosition(pos);
 
 
@@ -23,7 +22,7 @@ namespace Demo {
     {   
     }
 
-    void Secondary::HandleEvent(sf::Event event, Application *app)
+    void Secondary::HandleEvent(sf::Event event)
     {
     }
 
