@@ -12,11 +12,12 @@ namespace Demo
         this->setMouseCursorVisible(false);
         Screen::Colors::Gray = sf::Color {110, 116, 118};
 
-        sf::Vector2f banner_dimensions = this->buildTopBanner();
+        tgui::Group::Ptr banner = this->buildTopBanner();
         this->Entities.main_content = tgui::Group::create();
-        this->Entities.main_content->setHeight(this->videomode.height - banner_dimensions.y); // place below banner 
-        this->Entities.main_content->setPosition(0, banner_dimensions.y);
+        this->Entities.main_content->setSize({"100%", this->videomode.height - banner->getSize().y}); // place below banner 
+        this->Entities.main_content->setPosition(0, banner->getSize().y);
 
+        this->gui->add(banner);
         this->gui->add(this->Entities.main_content); // define the root widget
     }
     
@@ -26,29 +27,41 @@ namespace Demo
         sf::Event event;
         while (this->pollEvent(event))
         {
-            this->gui->handleEvent(event);
-            if (event.type == sf::Event::Closed || (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape))
+            try {
+                this->gui->handleEvent(event);
+                if (event.type == sf::Event::Closed || (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape))
+                {
+                    this->close();
+                    std::cout << "Closing Demo" << std::endl;
+                    exit(0);
+                }
+                this->HandleEvent(event);
+            } catch (tgui::Exception& e)
             {
-                this->close();
-                std::cout << "Closing Demo" <<std::endl;
-                exit(0);
+                PANIC(e.what());
             }
-            this->HandleEvent(event);
         }
     }
 
     void Screen::FrameManager()
     {
-        this->clear(sf::Color::White);
-        this->gui->draw();
-        this->DrawFrame();
-        this->display();
+        try {
+            this->clear(sf::Color::White);
+            this->gui->draw();
+            this->DrawFrame();
+            this->display();
+        } catch (tgui::Exception& e)
+        {
+            PANIC(e.what());
+        } // TODO: move exception back to Application.cpp
 
 
     }
 
-    sf::Vector2f Screen::buildTopBanner()
+    tgui::Group::Ptr Screen::buildTopBanner()
     {
+        tgui::Group::Ptr banner = tgui::Group::create();
+
         const float scale_factor = 0.25f;
         
         sf::Texture logo; //top logo banner
@@ -63,6 +76,8 @@ namespace Demo
         float img_center_x = ((this->videomode.width / 2 ) - (img_dimensions.x / 2));  
         banner_logo->setPosition(img_center_x, 0);
 
+        banner->setSize({"100%", img_dimensions.y });
+
         // back button
         tgui::Picture::Ptr back_button_picture = tgui::Picture::create(back_button);
         back_button_picture->setPosition(25, (img_dimensions.y / 2 - 25));
@@ -70,13 +85,13 @@ namespace Demo
 
         // separation line
         tgui::SeparatorLine::Ptr banner_bar = tgui::SeparatorLine::create();
-        banner_bar->setPosition(0, img_dimensions.y);
+        banner_bar->setPosition(0, img_dimensions.y-1);
 
-        this->gui->add(banner_logo);
-        this->gui->add(back_button_picture);
-        this->gui->add(banner_bar);
+        banner->add(banner_logo);
+        banner->add(back_button_picture);
+        banner->add(banner_bar);
 
-        return img_dimensions;
+        return banner;
 
 
 

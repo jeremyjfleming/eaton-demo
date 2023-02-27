@@ -32,7 +32,7 @@ namespace Demo
             void EventManager();
             void FrameManager();
         private:
-            sf::Vector2f buildTopBanner();
+            tgui::Group::Ptr buildTopBanner();
 
 
     };

@@ -25,8 +25,4 @@ namespace Demo
     }
 }
 
-int main()
-{
-    Demo::Application application;
-    return application.run();
-}
+

@@ -1,0 +1,6 @@
+prefix=/lib/local
+
+Name: sfeMovie
+Description: sfeMovie
+Version: 1.0.0
+Libs: -lsfeMovie
