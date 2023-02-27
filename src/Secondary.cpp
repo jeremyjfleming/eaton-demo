@@ -48,7 +48,7 @@ namespace Demo {
             size_t row = increment < 4 ? 1 : 2;
 
             // position and add widget
-            current_widget->onClick(Secondary::playVideo, this, increment);
+            current_widget->onClick.connect(Secondary::playVideo, this, increment);
             current_widget->getRenderer()->setBorders(tgui::Outline(2));
             video_grid->addWidget(current_widget, row, col); // (1, 1) (1, 2) (1, 3) (1, 4)
             this->video_widgets[increment] = current_widget;
@@ -60,7 +60,7 @@ namespace Demo {
         this->movie_canvas = tgui::CanvasSFML::create({"100%", "100%"});
         this->movie_canvas->moveToFront();
         this->Entities.main_content->add(movie_canvas);
-        this->movie_canvas->getRenderer()->setOpacity(0);
+        this->movie_canvas->setVisible(false);
       
 
     }
@@ -71,10 +71,21 @@ namespace Demo {
         
         if (this->movie->getStatus() == sfe::Status::Playing) // only use the canvas if movie is playing. 
         {
+            this->movie_canvas->setVisible(true);
             this->movie_canvas->clear();
             this->movie_canvas->draw(*movie);
             this->movie_canvas->display();
         }
+        if (this->movie->getStatus() == sfe::Status::Stopped) 
+        {
+            this->movie_canvas->setVisible(false);
+        } 
+
+    }
+
+    void Secondary::goHome()
+    {
+
     }
 
     void Secondary::HandleEvent(sf::Event event)
@@ -91,7 +102,6 @@ namespace Demo {
 
     void Secondary::playVideo(Secondary *secondary, int video)
     {
-        DPRINT("happened");
         secondary->movie->openFromFile(secondary->videos[video]);
         secondary->movie->play();
     }

@@ -27,6 +27,10 @@ namespace Demo
         public:
             virtual void DrawFrame() = 0;
             virtual void HandleEvent(sf::Event) = 0;
+            virtual void goHome() = 0;
+
+            template <typename Func, typename O>
+            static void callEvent(Func*, O*);
             
             Screen(sf::VideoMode);
             void EventManager();

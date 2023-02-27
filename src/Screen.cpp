@@ -67,11 +67,15 @@ namespace Demo
         sf::Texture logo; //top logo banner
         logo.loadFromFile(LOGO_PATH);
 
-        sf::Texture back_button; //back button
-        back_button.loadFromFile(BACK_BUTTON_PATH);
+        tgui::Texture back_button; //back button
+        FileDesc logo_file = slurp(HOME_BUTTON_PATH);
+        back_button.loadFromMemory((unsigned char*)logo_file.data, logo_file.size);
+        back_button.setColor(Screen::Colors::Gray);
+        delete[] logo_file.data;
         
         tgui::Picture::Ptr banner_logo = tgui::Picture::create(logo); // position and scale image
         banner_logo->setScale(scale_factor);
+        banner_logo->onClick(Screen::callEvent, &Screen::goHome, this);
         sf::Vector2f img_dimensions = banner_logo->getSize() * scale_factor;
         float img_center_x = ((this->videomode.width / 2 ) - (img_dimensions.x / 2));  
         banner_logo->setPosition(img_center_x, 0);
@@ -97,6 +101,11 @@ namespace Demo
 
     }
 
+    template <typename Func, typename O>
+    void Screen::callEvent(Func *function, O *obj)
+    {
+        (*obj).(*function)();
+    }
 
 
 

@@ -20,6 +20,7 @@ namespace Demo {
         protected:
             virtual void DrawFrame();
             virtual void HandleEvent(sf::Event);
+            virtual void goHome();
     };
 
 }

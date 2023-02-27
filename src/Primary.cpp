@@ -20,4 +20,10 @@ namespace Demo {
     void Primary::HandleEvent(sf::Event event)
     {
     }
+
+
+    void Primary::goHome()
+    {
+
+    }
 } //namespace Demo
