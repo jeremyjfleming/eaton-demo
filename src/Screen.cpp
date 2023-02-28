@@ -13,12 +13,12 @@ namespace Demo
         Screen::Colors::Gray = sf::Color {110, 116, 118};
 
         tgui::Group::Ptr banner = this->buildTopBanner();
-        this->Entities.main_content = tgui::Group::create();
-        this->Entities.main_content->setSize({"100%", this->videomode.height - banner->getSize().y}); // place below banner 
-        this->Entities.main_content->setPosition(0, banner->getSize().y);
+        this->main_content = tgui::Group::create();
+        this->main_content->setSize({"100%", this->videomode.height - banner->getSize().y}); // place below banner 
+        this->main_content->setPosition(0, banner->getSize().y);
 
         this->gui->add(banner);
-        this->gui->add(this->Entities.main_content); // define the root widget
+        this->gui->add(this->main_content); // define the root widget
     }
     
 

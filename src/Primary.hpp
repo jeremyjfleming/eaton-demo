@@ -1,8 +1,6 @@
 #pragma once
-
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
-#include "IDemo.hpp"
 #include "global.h"
 #include "Utils.hpp"
 #include "Screen.hpp"
@@ -12,6 +10,8 @@
 
 
 namespace Demo {
+
+    class IDemo;
 
     class Primary : public Screen
     {

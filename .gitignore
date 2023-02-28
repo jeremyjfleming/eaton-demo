@@ -3,4 +3,4 @@ demo
 .vscode
 */**.Identifier
 build
-assets/videos/*
+assets/videos/*.mp4

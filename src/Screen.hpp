@@ -20,9 +20,7 @@ namespace Demo
                 static inline sf::Color Gray;
             };
 
-            struct {
-                tgui::Group::Ptr main_content;
-            } Entities;
+            tgui::Group::Ptr main_content;
 
         public:
             virtual void DrawFrame() = 0;

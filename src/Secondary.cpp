@@ -11,14 +11,14 @@ namespace Demo {
     : Screen(videomode)
     {
         // set position of window
-        const sf::Vector2i pos(videomode.width-200, 0);
+        const sf::Vector2i pos(videomode.width-200, 0); // for raspberry pi change this
         this->setPosition(pos);
 
         // create grid of videos
         tgui::Grid::Ptr video_grid = tgui::Grid::create();
-        this->Entities.main_content->add(video_grid);
+        this->main_content->add(video_grid);
         video_grid->setSize({"90%", "90%"});
-        video_grid->setPosition(this->Entities.main_content->getSize().x/2 - video_grid->getSize().x/2, this->Entities.main_content->getSize().y/2 - video_grid->getSize().y/2);
+        video_grid->setPosition(this->main_content->getSize().x/2 - video_grid->getSize().x/2, this->main_content->getSize().y/2 - video_grid->getSize().y/2);
         const std::filesystem::path video_dir{VIDEO_DIR};
 
 
@@ -29,7 +29,6 @@ namespace Demo {
             // retrieve and convert files
             std::filesystem::path current_path = dir_entry;
             std::string current_video = current_path.stem();
-            std::string friendlyName = Utils::fileNameToFriendlyName(current_video); 
             videos[increment] = current_path;
 
             // create widget
@@ -57,7 +56,7 @@ namespace Demo {
         this->movie = std::unique_ptr<sfe::Movie> {new sfe::Movie()};
         this->movie_canvas = tgui::CanvasSFML::create({"100%", "100%"});
         this->movie_canvas->moveToFront();
-        this->Entities.main_content->add(movie_canvas);
+        this->main_content->add(movie_canvas);
         this->movie_canvas->setVisible(false);
       
 
@@ -73,7 +72,7 @@ namespace Demo {
             this->movie_canvas->clear();
             this->movie_canvas->draw(*movie);
             this->movie_canvas->display();
-            this->movie->fit(0, 0, this->Entities.main_content->getSize().x, this->Entities.main_content->getSize().y);
+            this->movie->fit(0, 0, this->main_content->getSize().x, this->main_content->getSize().y);
             this->movie->update();
         }
         if (this->movie->getStatus() == sfe::Status::Stopped) 

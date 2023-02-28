@@ -1,5 +1,6 @@
 #include "Primary.hpp"
 #include "Utils.hpp"
+#include "IDemo/PDMC.hpp"
 #include <TGUI/TGUI.hpp>
 #include <TGUI/Backend/SFML-Graphics.hpp>
 
@@ -14,9 +15,9 @@ namespace Demo {
         this->demo_names = std::array<std::string, 3> {"Power Distribution Monitoring Control", "PXM2000", "PXM3000"};
 
         tgui::Grid::Ptr idemo_grid = tgui::Grid::create();
-        this->Entities.main_content->add(idemo_grid);
+        this->main_content->add(idemo_grid);
         idemo_grid->setSize({"90%", "90%"});
-        idemo_grid->setPosition(this->Entities.main_content->getSize().x/2 - idemo_grid->getSize().x/2, this->Entities.main_content->getSize().y/2 - idemo_grid->getSize().y/2);
+        idemo_grid->setPosition(this->main_content->getSize().x/2 - idemo_grid->getSize().x/2, this->main_content->getSize().y/2 - idemo_grid->getSize().y/2);
 
         int increment = 0;
         for (auto &name : demo_names)
@@ -57,7 +58,16 @@ namespace Demo {
 
     void Primary::loadIDemo(IDemos number)
     {
-        
+        switch (number)
+        {
+            case IDemos::PDMC:
+                this->current_demo = new idm::PDMC();
+                break;
+            case IDemos::PXM2000:
+            case IDemos::PXM3000:
+                break;
+            
+        }
     }
 
     void Primary::goHome()
