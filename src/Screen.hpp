@@ -13,7 +13,7 @@ namespace Demo
     class Screen : public sf::RenderWindow
     {   
         protected:
-            Ptr<tgui::Gui> gui; // delared, but each screen defines their own
+            Ptr<tgui::Gui> gui;
             sf::VideoMode videomode;
             struct Colors
             {
@@ -29,9 +29,6 @@ namespace Demo
             virtual void HandleEvent(sf::Event) = 0;
             virtual void goHome() = 0;
 
-            template <typename Func, typename O>
-            static void callEvent(Func*, O*);
-            
             Screen(sf::VideoMode);
             void EventManager();
             void FrameManager();

@@ -67,15 +67,11 @@ namespace Demo
         sf::Texture logo; //top logo banner
         logo.loadFromFile(LOGO_PATH);
 
-        tgui::Texture back_button; //back button
-        FileDesc logo_file = slurp(HOME_BUTTON_PATH);
-        back_button.loadFromMemory((unsigned char*)logo_file.data, logo_file.size);
-        back_button.setColor(Screen::Colors::Gray);
-        delete[] logo_file.data;
+        sf::Texture back_button; //back button
+        back_button.loadFromFile(HOME_BUTTON_PATH);
         
         tgui::Picture::Ptr banner_logo = tgui::Picture::create(logo); // position and scale image
         banner_logo->setScale(scale_factor);
-        banner_logo->onClick(Screen::callEvent, &Screen::goHome, this);
         sf::Vector2f img_dimensions = banner_logo->getSize() * scale_factor;
         float img_center_x = ((this->videomode.width / 2 ) - (img_dimensions.x / 2));  
         banner_logo->setPosition(img_center_x, 0);
@@ -86,25 +82,20 @@ namespace Demo
         tgui::Picture::Ptr back_button_picture = tgui::Picture::create(back_button);
         back_button_picture->setPosition(25, (img_dimensions.y / 2 - 25));
         back_button_picture->setSize(50, 50);
+        back_button_picture->onClick.connect([=] { this->goHome(); });
 
         // separation line
         tgui::SeparatorLine::Ptr banner_bar = tgui::SeparatorLine::create();
         banner_bar->setPosition(0, img_dimensions.y-1);
 
-        banner->add(banner_logo);
         banner->add(back_button_picture);
+        banner->add(banner_logo);
         banner->add(banner_bar);
 
         return banner;
 
 
 
-    }
-
-    template <typename Func, typename O>
-    void Screen::callEvent(Func *function, O *obj)
-    {
-        (*obj).(*function)();
     }
 
 

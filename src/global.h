@@ -1,5 +1,5 @@
 #pragma once
-#include <memory.h>
+#include <memory>
 #include <cstddef>
 #include <fstream>
 
@@ -7,6 +7,8 @@
 #define LOGO_PATH ASSETS_DIR + std::string("eaton-brand-signature-full-color.png")
 #define HOME_BUTTON_PATH ASSETS_DIR + std::string("house-solid.png")
 #define VIDEO_DIR ASSETS_DIR + std::string("videos/")
+#define THUMBNAIL_DIR ASSETS_DIR + std::string("thumbnails/")
+
 
 #define DPRINT(cmd) std::cout << cmd << std::endl 
 #define IPRINT(cmd) std::cout << "INFO: " << cmd << std::endl

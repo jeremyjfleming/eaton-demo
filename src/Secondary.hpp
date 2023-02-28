@@ -27,7 +27,7 @@ namespace Demo {
         public:
             Secondary(sf::VideoMode videomode);
             void setPlayQueue(std::string);
-            void static playVideo(Secondary*, int);
+            void playVideo(int);
         protected:
             virtual void DrawFrame();
             virtual void HandleEvent(sf::Event);
