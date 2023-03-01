@@ -1,2 +1,8 @@
 Arc_Flash_Solutions.mp4
 Dashboard_Lite_Energy_Grouping.mp4
+Metering.mp4
+PDMC_Campus.mp4
+PDMC_Device_Management.mp4
+Power_Xpert_Dashboard_Safety.mp4
+Power_Xpert_Meters.mp4
+PSEC_Metering_Focus.mp4

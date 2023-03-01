@@ -10,12 +10,12 @@
 
 
 namespace Demo {
-
+    
     class IDemo;
 
     class Primary : public Screen
     {
-        IDemo *current_demo;
+        std::shared_ptr<IDemo> current_demo;
         std::array<std::string, 3> demo_names;
         
         enum IDemos
@@ -31,7 +31,7 @@ namespace Demo {
             virtual void DrawFrame();
             virtual void HandleEvent(sf::Event);
             virtual void goHome();
-            void loadIDemo(IDemos);
+            void loadIDemo(int);
     };
 
 }

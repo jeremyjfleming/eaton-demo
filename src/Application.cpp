@@ -11,8 +11,8 @@ namespace Demo
     {
         std::cout << "Starting Demo" << std::endl;
 
-        this->primary = std::unique_ptr<Primary> {new Primary(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y))};
-        this->secondary = std::unique_ptr<Secondary> {new Secondary(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y))};
+        this->primary = std::make_unique<Primary>(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y));
+        this->secondary = std::make_unique<Secondary>(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y));
         primary->setVerticalSyncEnabled(false);
         secondary->setVerticalSyncEnabled(false);
 

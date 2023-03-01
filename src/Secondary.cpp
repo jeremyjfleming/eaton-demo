@@ -28,6 +28,8 @@ namespace Demo {
         {
             // retrieve and convert files
             std::filesystem::path current_path = dir_entry;
+            if (current_path.extension() != ".mp4")
+                continue;
             std::string current_video = current_path.stem();
             videos[increment] = current_path;
 
@@ -53,7 +55,7 @@ namespace Demo {
         }                               
 
         // instantiate movie object and canvas
-        this->movie = std::unique_ptr<sfe::Movie> {new sfe::Movie()};
+        this->movie = std::make_unique<sfe::Movie>();
         this->movie_canvas = tgui::CanvasSFML::create({"100%", "100%"});
         this->movie_canvas->moveToFront();
         this->main_content->add(movie_canvas);

@@ -8,6 +8,8 @@
 #define HOME_BUTTON_PATH ASSETS_DIR + std::string("house-solid.png")
 #define VIDEO_DIR ASSETS_DIR + std::string("videos/")
 #define THUMBNAIL_DIR ASSETS_DIR + std::string("thumbnails/")
+#define IDEMO_DIR ASSETS_DIR + std::string("idemos_images/")
+
 
 
 #define DPRINT(cmd) std::cout << cmd << std::endl 
