@@ -15,14 +15,14 @@ namespace Demo
         protected:
             Ptr<tgui::Gui> gui;
             sf::VideoMode videomode;
-            struct Colors
-            {
-                static inline sf::Color Gray;
-            };
 
             tgui::Group::Ptr main_content;
 
         public:
+            struct Colors
+            {
+                static inline sf::Color Gray;
+            };
             virtual void DrawFrame() = 0;
             virtual void HandleEvent(sf::Event) = 0;
             virtual void goHome() = 0;

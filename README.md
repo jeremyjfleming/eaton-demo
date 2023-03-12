@@ -1,6 +1,6 @@
 # DEMO SOFTWARE
 
-This readme will go over instructions, explanations, and conventions used in this project
+This readme will go over instructions and explanations used in this project
 
 # Installation
 This software has been tested on Ubuntu and Raspbian, but any Linux distro should work
@@ -23,7 +23,7 @@ $ make -C /tmp/tgui install
 and for sfeMovie (note: sfeMovie can take up to 30 minutes depending on hardware),
 ```
 $ git clone https://github.com/Yalir/sfeMovie /tmp/sfeMovie
-$ cmake -S /tmp/sfeMovie -B /tmp/sfeMovie
+$ cmake -S /tmp/sfeMovie -B /tmp/sfeMovie -DSFEMOVIE_ENABLED_DECORDERS=AAC
 $ make -C /tmp/sfeMovie
 $ make -C /tmp/sfeMovie install
 ```
@@ -42,3 +42,8 @@ Compiling will name the binary as build/demo
 ```
 $ meson compile -C build
 ```
+
+# About the code
+Firstly, it is important to understand the object layout of the screen. The Screen class serves as a base for both the Primary and Seconday classes. The Screen class inherits froom an sf::RenderWindow, so Primary and Secondary windows get their own dedicated objects in memory. The main loop wil run so long as both as these windows are not closed. Some common functionality, like this, is implemented in Screen.
+
+Second, each interactive demo maintains its own object, which inherits from a different set of classes. Each Interactive Demo inherit from the base class, IDemo. This again serves as an abstract class for each, which itself is a tgui::Group. In doing this EACH Interactive Demo serves as its own widget implementation, while 

@@ -1,6 +1,6 @@
-#include "IDemo/PDMC.hpp"
 #include "Primary.hpp"
 #include "Utils.hpp"
+#include "global.h"
 #include <TGUI/TGUI.hpp>
 #include <memory>
 #include <TGUI/Backend/SFML-Graphics.hpp>
@@ -21,30 +21,42 @@ namespace Demo {
         idemo_grid->setPosition(this->main_content->getSize().x/2 - idemo_grid->getSize().x/2, this->main_content->getSize().y/2 - idemo_grid->getSize().y/2);
 
         int increment = 0;
-        for (auto const &name : demo_names)
+        for (const auto &value : demo_names)
         {
             // create widget
             tgui::Panel::Ptr current_idemo_widget = tgui::Panel::create();
             current_idemo_widget->setSize(idemo_grid->getSize().x/(this->demo_names.size()), "100%");
+            idemo_grid->addWidget(current_idemo_widget, 1, increment); // (1, 1) (1, 2) (1, 3) (1, 4)
             
             // // create label
             tgui::Label::Ptr label = tgui::Label::create();
-            label->setText(name);
-            // label->setMaximumTextWidth(current_idemo_widget->getSize().x);
+            std::string val = value;
+            label->setText(val);
+            label->setMaximumTextWidth(current_idemo_widget->getSize().x);
             current_idemo_widget->add(label);
-            // label->setHorizontalAlignment(tgui::Label::HorizontalAlignment::Center);
-            // label->setVerticalAlignment(tgui::Label::VerticalAlignment::Bottom);
-
-            // // create thumbnails && add to widget
-            // // TODO
+            label->setHorizontalAlignment(tgui::Label::HorizontalAlignment::Center);
+            label->setPosition(label->getPosition().x, (std::to_string(50-((label->getSize().y/2)*(100/current_idemo_widget->getSize().y/2))) + "%").c_str());
+            label->getRenderer()->setTextColor(sf::Color::White);
+            label->getRenderer()->setTextStyle(tgui::TextStyle::Bold);
+            label->getRenderer()->setTextSize(20);
 
 
             // position and add widget
-            current_idemo_widget->onClick.connect([=] { this->loadIDemo((IDemos)increment); });
+            current_idemo_widget->onClick.connect([=] { this->loadIDemo(increment); });
             current_idemo_widget->getRenderer()->setBorders(tgui::Outline(3));
-            idemo_grid->addWidget(current_idemo_widget, 1, increment); // (1, 1) (1, 2) (1, 3) (1, 4)
+
+            sf::Texture background;
+            background.loadFromFile(ASSETS_DIR + "blue_background.png");
+
+            tgui::Picture::Ptr pic = tgui::Picture::create(background);
+            current_idemo_widget->add(pic);
+            pic->setSize({"100%", "100%"});       
+            pic->moveToBack();  
+
             increment++;;
-        } 
+        }
+
+
     }
 
 
@@ -52,6 +64,8 @@ namespace Demo {
     {
         if (this->current_demo)
         {
+            this->current_demo->setVisible(true);
+            this->current_demo->moveToFront();
             this->current_demo->DrawFrame();
         }
     }
@@ -64,11 +78,11 @@ namespace Demo {
     {
         switch (number)
         {
-            case IDemos::PDMC:
-                this->current_demo.reset(new InteractiveDemo::PDMC());
+            case IDemo::InteractiveDemo::PDMC:
+                this->current_demo = IDemo::create(IDemo::InteractiveDemo::PDMC, this->main_content);
                 break;
-            case IDemos::PXM2000:
-            case IDemos::PXM3000:
+            case IDemo::InteractiveDemo::PXM2000:
+            case IDemo::InteractiveDemo::PXM3000:
                 break;
             
         }
@@ -78,7 +92,8 @@ namespace Demo {
     {
         if (this->current_demo)
         {
-            current_demo = nullptr;
+            this->main_content->remove(this->current_demo);
+            this->current_demo = nullptr;
         }
     }
 } //namespace Demo

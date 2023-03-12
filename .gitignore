@@ -4,3 +4,4 @@ demo
 */**.Identifier
 build
 assets/videos/*.mp4
+assets/audio/*

@@ -17,7 +17,7 @@ namespace Demo {
         // create grid of videos
         tgui::Grid::Ptr video_grid = tgui::Grid::create();
         this->main_content->add(video_grid);
-        video_grid->setSize({"90%", "90%"});
+        video_grid->setSize({"94%", "90%"});
         video_grid->setPosition(this->main_content->getSize().x/2 - video_grid->getSize().x/2, this->main_content->getSize().y/2 - video_grid->getSize().y/2);
         const std::filesystem::path video_dir{VIDEO_DIR};
 
@@ -31,7 +31,7 @@ namespace Demo {
             if (current_path.extension() != ".mp4")
                 continue;
             std::string current_video = current_path.stem();
-            videos[increment] = current_path;
+            this->videos[increment] = current_video;
 
             // create widget
             tgui::Panel::Ptr current_widget = tgui::Panel::create();
@@ -97,18 +97,12 @@ namespace Demo {
 
     void Secondary::playVideo(int video)
     {
-        if (!this->movie->openFromFile(this->videos[video]))
+        if (!this->movie->openFromFile(VIDEO_DIR + this->videos[video] + ".mp4"))
         {
-            PANIC("Failed to open video");
+            PANIC("Failed to open video " << this->videos[video]);
         }
         this->movie->play();
     }
-
-    void Secondary::setPlayQueue(std::string item)
-    {
-        this->play_queue = item;
-    }
-
 
 
 } //namespace Demo

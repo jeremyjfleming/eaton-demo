@@ -9,12 +9,10 @@ namespace Demo
 {
     int Application::run()
     {
-        std::cout << "Starting Demo" << std::endl;
+        IPRINT("Starting Demo");
 
         this->primary = std::make_unique<Primary>(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y));
         this->secondary = std::make_unique<Secondary>(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y));
-        primary->setVerticalSyncEnabled(false);
-        secondary->setVerticalSyncEnabled(false);
 
         while (this->primary->isOpen() || this->secondary->isOpen()) 
         {
@@ -24,6 +22,7 @@ namespace Demo
             this->secondary->FrameManager();
         }
         return 0;
+
     }
 }
 

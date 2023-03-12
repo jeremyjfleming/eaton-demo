@@ -1,1 +1,0 @@
-sources2 = files('PDMC.cpp', 'PXM2000.cpp', 'PXM3000.cpp')

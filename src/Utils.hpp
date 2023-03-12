@@ -17,7 +17,6 @@ namespace Demo
     class Utils
     {
         public:
-            // std::string static exec(const char*);
             sf::Vector2u inline static getScreenSize()
             {
                 return sf::Vector2u {1024, 600};

@@ -32,7 +32,7 @@ namespace Demo
                 if (event.type == sf::Event::Closed || (event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::Escape))
                 {
                     this->close();
-                    std::cout << "Closing Demo" << std::endl;
+                    IPRINT("Closing Demo");
                     exit(0);
                 }
                 this->HandleEvent(event);

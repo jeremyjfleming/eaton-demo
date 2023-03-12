@@ -17,7 +17,6 @@ namespace Demo {
 
     class Secondary : public Screen
     {
-            std::string play_queue;            
             std::array<std::string, 8> videos;
             std::array<tgui::Panel::Ptr, 8> video_widgets;
             tgui::CanvasSFML::Ptr movie_canvas;
@@ -26,7 +25,6 @@ namespace Demo {
 
         public:
             Secondary(sf::VideoMode videomode);
-            void setPlayQueue(std::string);
             void playVideo(int);
         protected:
             virtual void DrawFrame();

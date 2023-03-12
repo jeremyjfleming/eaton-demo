@@ -9,6 +9,7 @@
 #define VIDEO_DIR ASSETS_DIR + std::string("videos/")
 #define THUMBNAIL_DIR ASSETS_DIR + std::string("thumbnails/")
 #define IDEMO_DIR ASSETS_DIR + std::string("idemos_images/")
+#define AUDIO_DIR ASSETS_DIR + std::string("audio/")
 
 
 
