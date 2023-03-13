@@ -3,5 +3,5 @@ demo
 .vscode
 */**.Identifier
 build
-assets/videos/*.mp4
-assets/audio/*
+res/videos/*.mp4
+res/audio/*

@@ -26,11 +26,6 @@ namespace Demo
 
         std::string current_prefix;
 
-        // struct Page {
-        //     typedef std::shared_ptr<Page> Ptr;
-        //     tgui::Group::Ptr widget;
-        // };
-
         typedef tgui::Group Page;
 
         std::map<std::string, Page::Ptr> pages;

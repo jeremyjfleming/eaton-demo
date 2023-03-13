@@ -3,7 +3,7 @@
 #include <cstddef>
 #include <fstream>
 
-#define ASSETS_DIR std::string("./assets/")
+#define ASSETS_DIR std::string("./res/")
 #define LOGO_PATH ASSETS_DIR + std::string("eaton-brand-signature-full-color.png")
 #define HOME_BUTTON_PATH ASSETS_DIR + std::string("house-solid.png")
 #define VIDEO_DIR ASSETS_DIR + std::string("videos/")
