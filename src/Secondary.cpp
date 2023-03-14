@@ -7,11 +7,13 @@
 
 namespace Demo {
 
-    Secondary::Secondary(sf::VideoMode videomode)
+    Secondary::Secondary(sf::VideoMode videomode, bool dev)
     : Screen(videomode)
     {
         // set position of window
-        const sf::Vector2i pos(videomode.width-200, 0); // for raspberry pi change this
+        DPRINT(dev);
+        const int offset = dev ? 200 : 0;
+        const sf::Vector2i pos(videomode.width-offset, 0); // for raspberry pi change this
         this->setPosition(pos);
 
         // create grid of videos

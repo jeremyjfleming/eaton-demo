@@ -24,7 +24,7 @@ namespace Demo {
             bool autoplay;
 
         public:
-            Secondary(sf::VideoMode videomode);
+            Secondary(sf::VideoMode, bool);
             void playVideo(int);
         protected:
             virtual void DrawFrame();

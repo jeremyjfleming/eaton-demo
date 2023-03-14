@@ -7,12 +7,12 @@
 
 namespace Demo
 {
-    int Application::run()
+    int Application::run(bool dev)
     {
         IPRINT("Starting Demo");
 
         this->primary = std::make_unique<Primary>(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y));
-        this->secondary = std::make_unique<Secondary>(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y));
+        this->secondary = std::make_unique<Secondary>(sf::VideoMode(Utils::getScreenSize().x, Utils::getScreenSize().y), dev);
 
         while (this->primary->isOpen() || this->secondary->isOpen()) 
         {

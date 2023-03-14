@@ -17,6 +17,7 @@ namespace Demo
         public:
             std::unique_ptr<Primary> primary;
             std::unique_ptr<Secondary> secondary;
-            int run();
+            int run(bool);
+	    
     };
 }
