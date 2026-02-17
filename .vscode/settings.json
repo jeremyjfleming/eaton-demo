@@ -72,5 +72,6 @@
         "shared_mutex": "cpp"
     },
     "C_Cpp.intelliSenseEngine": "Tag Parser",
-    "mesonbuild.configureOnOpen": true
+    "mesonbuild.configureOnOpen": true,
+    "C_Cpp.default.configurationProvider": "mesonbuild.mesonbuild"
 }
